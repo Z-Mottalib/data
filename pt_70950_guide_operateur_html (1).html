@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PT-70950 — دليل المشغل (مرشح الضغط TEFSA)</title>
+  <meta name="description" content="بطاقة تشغيل تفاعلية وقابلة للطباعة لمرشح الضغط TEFSA PT-70950 (OCP Safi)." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-alt:#0f172a;
+      --card:#0b1226;
+      --text:#0b0c10;
+      --muted:#5b667a;
+      --primary:#2f6ecb;
+      --primary-600:#2a60b1;
+      --success:#1b9e5a;
+      --warning:#e0a100;
+      --danger:#d72638;
+      --border:#d9e1ee;
+      --surface:#ffffff;
+      --surface-2:#f5f7fb;
+      --shadow: 0 10px 30px rgba(5,24,58,.1);
+    }
+
+    [data-theme="dark"]{
+      --bg:#070a12;
+      --bg-alt:#0b1221;
+      --card:#0f172a;
+      --surface:#0f172a;
+      --surface-2:#0b1221;
+      --text:#e6eaf2;
+      --muted:#a6b0c3;
+      --border:#1d2a44;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background:linear-gradient(180deg, var(--surface-2), #fff 30%);
+    }
+    header{
+      position:sticky; top:0; z-index:30; backdrop-filter:saturate(1.2) blur(8px);
+      background:color-mix(in oklab, var(--surface) 90%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .header-inner{
+      max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg, var(--primary), #7aa9ff);
+      box-shadow:var(--shadow); display:grid; place-items:center; color:white; font-weight:800;
+    }
+    .title{line-height:1}
+    .title h1{font-size:18px; margin:0}
+    .title p{margin:0; color:var(--muted); font-size:12px}
+
+    nav.quick{
+      display:flex; gap:8px; flex-wrap:wrap
+    }
+    nav.quick a{ text-decoration:none; font-size:12px; padding:8px 10px; border:1px solid var(--border); border-radius:999px; color:var(--text); background:var(--surface); box-shadow:var(--shadow)}
+    nav.quick a:hover{ background:color-mix(in oklab, var(--surface), var(--primary) 8%); border-color:color-mix(in oklab, var(--border), var(--primary) 30%)}
+
+    .container{max-width:1100px; margin:18px auto 80px; padding:0 16px;}
+
+    .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .toolbar .btn{padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow); cursor:pointer}
+    .toolbar .btn:hover{border-color:color-mix(in oklab, var(--border), var(--primary) 35%)}
+
+    .pill{padding:3px 8px; border-radius:999px; border:1px solid var(--border); display:inline-flex; align-items:center; gap:6px; font-size:12px}
+    .pill .led{width:10px; height:10px; border-radius:50%}
+
+    .grid{display:grid; gap:16px}
+    @media(min-width:900px){ .grid.cols-2{grid-template-columns:1fr 1fr} }
+
+    section.card{background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); padding:16px}
+    section.card header{position:static; background:none; border:0}
+    section.card h2{margin:2px 0 10px; font-size:18px}
+    section.card p.lead{color:var(--muted); margin-top:0}
+
+    details.block{ border:1px solid var(--border); border-radius:16px; background:var(--surface);
+      box-shadow:var(--shadow); padding:10px 12px;}
+    details.block>summary{ cursor:pointer; list-style:none; font-weight:600; }
+    details.block[open]{ outline:2px solid color-mix(in oklab, var(--primary) 25%, transparent)}
+
+    .checklist{list-style:none; margin:8px 0 0; padding:0}
+    .checklist li{ display:flex; align-items:flex-start; gap:10px; padding:10px; border:1px dashed var(--border); border-radius:12px; margin-bottom:8px; background:var(--surface-2)}
+    .checklist input[type="checkbox"]{ transform:scale(1.2); margin-top:2px }
+    .hint{ color:var(--muted); font-size:12px }
+
+    .badge{ display:inline-flex; align-items:center; gap:6px; padding:6px 8px; border-radius:10px; font-size:12px; border:1px solid var(--border);}
+    .badge.ok{ background:color-mix(in oklab, var(--success) 12%, transparent); border-color:color-mix(in oklab, var(--success), var(--border))}
+    .badge.warn{ background:color-mix(in oklab, var(--warning) 18%, transparent); border-color:color-mix(in oklab, var(--warning), var(--border))}
+    .badge.danger{ background:color-mix(in oklab, var(--danger) 15%, transparent); border-color:color-mix(in oklab, var(--danger), var(--border))}
+
+    .note{ width:100%; min-height:120px; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2)}
+    .small{ font-size:12px; color:var(--muted)}
+
+    .kpi{ display:flex; gap:10px; flex-wrap:wrap }
+    .kpi .tile{ flex:1 1 220px; border:1px solid var(--border); border-radius:14px; padding:10px 12px; background:var(--surface); box-shadow:var(--shadow)}
+    .kpi .tile .value{ font-size:20px; font-weight:700 }
+    .kpi .tile .label{ font-size:12px; color:var(--muted)}
+
+    .timer { display:flex; align-items:center; gap:8px; }
+    .timer .display{ font-variant-numeric:tabular-nums; font-weight:700; padding:6px 10px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border)}
+
+    .callout{ border-right:5px solid var(--primary); background:color-mix(in oklab, var(--primary) 8%, transparent); padding:12px 12px; border-radius:10px;}
+    .callout.warn{ border-color:var(--warning); background:color-mix(in oklab, var(--warning) 15%, transparent)}
+    .callout.danger{ border-color:var(--danger); background:color-mix(in oklab, var(--danger) 12%, transparent)}
+
+    .footer{ margin:40px 0 16px; text-align:center; color:var(--muted); font-size:12px }
+
+    @media print{
+      header, .toolbar, nav.quick { display:none !important }
+      body{ background:#fff; }
+      section.card{ break-inside:avoid; box-shadow:none; }
+      a[href]:after{ content:"" }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">FP</div>
+        <div class="title">
+          <h1>PT-70950 — دليل المشغل</h1>
+          <p>مرشح الضغط TEFSA • OCP آسفي • نسخة إرشادية قابلة للطباعة</p>
+        </div>
+      </div>
+      <nav class="quick" aria-label="روابط سريعة">
+        <a href="#securite">السلامة</a>
+        <a href="#preparation">التحضير</a>
+        <a href="#modes">أوضاع التشغيل</a>
+        <a href="#manuel">الدورة اليدوية</a>
+        <a href="#parametres">المعلمات</a>
+        <a href="#depannage">استكشاف الأخطاء</a>
+        <a href="#lavage">غسل الأقمشة</a>
+      </nav>
+      <div class="toolbar" role="group" aria-label="إجراءات">
+        <button class="btn" id="toggle-theme" title="تغيير النمط">🌗 الوضع (فاتح/داكن)</button>
+        <button class="btn" onclick="window.print()" title="طباعة الورقة">🖨️ طباعة</button>
+        <button class="btn" id="reset-all" title="مسح كل الحالات">♻️ إعادة ضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="securite" class="card" aria-labelledby="h-sec">
+      <h2 id="h-sec">السلامة أولاً</h2>
+      <p class="lead">يجب احترام تعليمات الصحة والسلامة والبيئة في الموقع وجميع وسائل الأمان الخاصة بالآلة. أوقف التشغيل فوراً عند ظهور أي إنذار حرج.</p>
+      <div class="grid cols-2">
+        <div>
+          <div class="callout warn">
+            <strong>معدات الوقاية الفردية المطلوبة:</strong> خوذة، نظارات واقية من الرذاذ، قفازات مقاومة للمواد الكيميائية، بدلة واقية من الأحماض، أحذية أمان، حماية سمعية، قناع عند وجود ضبابات حمضية.
+          </div>
+          <ul class="checklist" id="epi-list">
+            <li><label><input type="checkbox" data-save id="epi-casque"> خوذة أمان</label></li>
+            <li><label><input type="checkbox" data-save id="epi-lunettes"> نظارات واقية من الرذاذ</label></li>
+            <li><label><input type="checkbox" data-save id="epi-gants"> قفازات كيميائية</label></li>
+            <li><label><input type="checkbox" data-save id="epi-combi"> بدلة واقية من الأحماض</label></li>
+            <li><label><input type="checkbox" data-save id="epi-bottes"> أحذية/بوت أمان</label></li>
+            <li><label><input type="checkbox" data-save id="epi-auditif"> حماية سمعية</label></li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout danger">
+            <strong>التوقف الاضطراري:</strong> استعمل زر التوقف الاضطراري في حالة تسرب كبير، أو زيادة ضغط الأغشية، أو وجود شخص في منطقة خطرة، أو فقدان التغذية، أو عطب في المجموعة الهيدروليكية.
+          </div>
+          <p class="small">إجراء LOTO (العزل + الأقفال والبطاقات) إلزامي قبل أي تدخل ميكانيكي (أقمشة، صمامات، مجسات، مضخات).</p>
+          <div class="kpi" aria-label="تذكير سريع">
+            <div class="tile"><div class="value">≥ 6 bar</div><div class="label">هواء الخدمات لعمليات النفخ/التحكم الآلي</div></div>
+            <div class="tile"><div class="value">≤ 12 bar</div><div class="label">ماء <em>نفخ أغشية</em> المرشح</div></div>
+            <div class="tile"><div class="value">1.5–2.5 bar</div><div class="label">ضغط <em>الدخول</em> أثناء الترشيح</div></div>
+            <div class="tile"><div class="value">≈ 0.7 bar abs</div><div class="label">الفراغ أثناء تفريغ الأغشية</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparation" class="card" aria-labelledby="h-prep">
+      <h2 id="h-prep">قائمة التحقق قبل التشغيل</h2>
+      <p class="lead">تأكد من حالة "الآلة جاهزة" قبل إطلاق أي دورة.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-save id="prep-alim"> التغذية الكهربائية ON — اختبارات ذاتية OK — لا يوجد إنذار حرج فعّال.</label></li>
+        <li><label><input type="checkbox" data-save id="prep-air"> هواء ≥ 6 bar متوفر (ضواغط E-1001/1004/1005).</label></li>
+        <li><label><input type="checkbox" data-save id="prep-b100"> مستوى الحمأة في B100 كافٍ (LIC‑I‑105 غير منخفض).</label></li>
+        <li><label><input type="checkbox" data-save id="prep-vannes"> الصمامات في وضعية البداية الصحيحة (صمام تغذية الحمأة مغلق، صمامات التصريف مغلقة، باي‑باس مغلق).
+          <span class="hint">الرجوع إلى مخطط الدارة في قاعة التحكم.</span></label></li>
+        <li><label><input type="checkbox" data-save id="prep-dp5"> عربة الصفائح في وضعية التوقف (DP5).</label></li>
+        <li><label><input type="checkbox" data-save id="prep-fi5"> جسر الغسل في وضعية التوقف (FI5) و<strong>الرشاش في الأسفل</strong> (FI6).
+          <span class="hint">لا يوجد أي عائق في مسار الحركة.</span></label></li>
+        <li><label><input type="checkbox" data-save id="prep-zone"> منطقة تفريغ الكعكات نظيفة وخالية ومؤمنة.</label></li>
+        <li><label><input type="checkbox" data-save id="prep-pompes"> المضخات المعنية جاهزة (P101/P103, P201/202, P401, P402, P901…).</label></li>
+      </ul>
+    </section>
+
+    <section id="modes" class="card" aria-labelledby="h-modes">
+      <h2 id="h-modes">اختيار وضع التشغيل</h2>
+      <div class="grid cols-2">
+        <div>
+          <details class="block" open>
+            <summary>وضع آلي — دورات متواصلة</summary>
+            <ol class="checklist" style="list-style:decimal inside">
+              <li>تأكد أن المرشح مغلق والصفائح مغلقة (راجع الخطوات أدناه إذا لزم).</li>
+              <li>ضع المفتاح على <strong>AUT</strong> — اختر <em>دورات متواصلة</em>.</li>
+              <li>يقوم الأوتومات بتنفيذ: تعبئة → ترشيح → مراحل مبرمجة (نفخ/غسل/نفخ أغشية) → فتح وتفريغ → إغلاق.</li>
+              <li>راقب الضغوط (PT‑I‑102; PT‑I‑1101/1102)، التدفق (FT‑I‑101) والمستويات (B200, B300, B900).</li>
+            </ol>
+            <p class="small">نهاية الدورة تُحدد حسب عتبة الضغط و/أو انخفاض التدفق. يمكن تعديل الأزمنة من لوحة TEFSA.</p>
+          </details>
+        </div>
+        <div>
+          <details class="block">
+            <summary>وضع آلي — دورة واحدة</summary>
+            <ol class="checklist" style="list-style:decimal inside">
+              <li>حضّر الآلة (راجع قائمة التحقق أعلاه).</li>
+              <li>ضع المفتاح على <strong>AUT</strong> — <em>دورة واحدة</em> ثم اضغط تشغيل.</li>
+              <li>بعد النهاية، يعود المرشح إلى وضع الانتظار (مرشح مغلق).</li>
+            </ol>
+            <p class="small">يستعمل لتجريب الإعدادات أو عندما تكون عدد الدورات محدوداً.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="manuel" class="card" aria-labelledby="h-man">
+      <h2 id="h-man">الدورة اليدوية — خطوة بخطوة</h2>
+      <p class="lead">تُستعمل عندما يكون الوضع الآلي غير متاح أو بعد حادث/توقف غير عادي.</p>
+
+      <details class="block" open>
+        <summary>1) غلق المرشح</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-close-filter"> ضع المفتاح على <strong>MAN</strong>، ثم اضغط باستمرار زر <em>إغلاق المرشح 0–1</em> حتى يتم تأكيد ضغط الإغلاق (PT‑I‑1101/1102).</label></li>
+          <li><span class="badge ok">شروط جاهزية</span> DP5 عربة الصفائح في التوقف • FI5 جسر الغسل متوقف • FI6 الرشاش في الأسفل • الصمامات في الوضع الصحيح.</li>
+        </ul>
+      </details>
+
+      <details class="block">
+        <summary>2) غلق الصفائح</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-close-plates"> اضغط زر <em>الصفائح 0–1</em> حتى يعطي الكاشف <strong>DP7 = مغلق</strong>.</label></li>
+        </ul>
+      </details>
+
+      <details class="block">
+        <summary>3) التعبئة → الترشيح</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-fill"> فعّل <em>الترشيح 0–1</em> : مضخة الحمأة (P101/P103) تُغذي المرشح، راقب ضغط الدخول 1.5–2.5 bar.</label></li>
+          <li><label><input type="checkbox" data-save id="man-filter"> الترشيح مضبوط بواسطة PT‑I‑102 / FT‑I‑101. نهاية الترشيح عند بلوغ العتبة أو انخفاض التدفق.</label></li>
+        </ul>
+        <div class="timer" data-timer="filtration">
+          ⏱️ <span class="display" id="t-filtration">00:00:00</span>
+          <button class="btn" data-timer-start="filtration">بدء</button>
+          <button class="btn" data-timer-stop="filtration">إيقاف</button>
+          <button class="btn" data-timer-reset="filtration">تصفير</button>
+        </div>
+      </details>
+
+      <details class="block">
+        <summary>4) (اختياري) نفخ الكعكة</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-blow"> هواء 2.5–3 bar — ضع الصمامات على وضعية النفخ (مجمع / حجرات). قم بتفريغ المجمع قبل/بعد العملية.</label></li>
+        </ul>
+        <div class="timer" data-timer="soufflage">
+          ⏱️ <span class="display" id="t-soufflage">00:00:00</span>
+          <button class="btn" data-timer-start="soufflage">بدء</button>
+          <button class="btn" data-timer-stop="soufflage">إيقاف</button>
+          <button class="btn" data-timer-reset="soufflage">تصفير</button>
+        </div>
+      </details>
+
+      <details class="block">
+        <summary>5) (اختياري) غسل الكعكة</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-wash-cake"> افتح دارة الغسل (B900/P901) → اجمع السائل في B300. حافظ على 1.5–2.5 bar في مدخل المرشح.</label></li>
+        </ul>
+        <div class="timer" data-timer="lavagegateau">
+          ⏱️ <span class="display" id="t-lavagegateau">00:00:00</span>
+          <button class="btn" data-timer-start="lavagegateau">بدء</button>
+          <button class="btn" data-timer-stop="lavagegateau">إيقاف</button>
+          <button class="btn" data-timer-reset="lavagegateau">تصفير</button>
+        </div>
+      </details>
+
+      <details class="block">
+        <summary>6) (اختياري) نفخ الأغشية</summary>
+        <div class="callout">
+          <strong>حد الأمان:</strong> <span class="badge danger">≤ 12 bar</span> ماء أغشية المرشح. يمنع فتح المرشح إذا كان الضغط ≥ 1 bar.</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-mem"> افتح تغذية ماء الأغشية — راقب ضغط الأغشية — أوقف التغذية عند أي تجاوز.</label></li>
+        </ul>
+        <div class="timer" data-timer="gonflage">
+          ⏱️ <span class="display" id="t-gonflage">00:00:00</span>
+          <button class="btn" data-timer-start="gonflage">بدء</button>
+          <button class="btn" data-timer-stop="gonflage">إيقاف</button>
+          <button class="btn" data-timer-reset="gonflage">تصفير</button>
+        </div>
+      </details>
+
+      <details class="block">
+        <summary>7) إزالة الضغط / تفريغ الأغشية</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-decomp"> إزالة الضغط: أوقف مضخة الأغشية، افتح صمام التفريغ، اترك الضغط ينخفض إلى 0 bar.</label></li>
+          <li><label><input type="checkbox" data-save id="man-degonf"> تفريغ بواسطة الفراغ (~0.7 bar abs) إلى أن يستقر الضغط.</label></li>
+        </ul>
+      </details>
+
+      <details class="block">
+        <summary>8) الفتح وتفريغ الكعكات</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-open"> أنزل الصفائح (DP8) ثم افتح المرشح.</label></li>
+          <li><label><input type="checkbox" data-save id="man-transport"> شغّل <em>نقل الصفائح 0–1</em>: مضخة ماء البحر P402، مضخة القادوس P401، الكسارة، اللولب الناقل، حركة الصفائح.</label></li>
+        </ul>
+      </details>
+
+      <details class="block">
+        <summary>9) الغسل الآلي للأقمشة</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save id="man-cloth-wash"> ضع المفتاح على <strong>غسل</strong> + <strong>AUT</strong>، وشغّل مضخة الغسل في وضع تدوير، واضبط الضغط على 60–70 bar تقريباً.</label></li>
+          <li><span class="hint">يقوم الجسر بتمركز كل صفيحة؛ تناوب بين الرش والتدوير. في حال عطل، استعمل الوضع MAN لإرجاع التمركز ثم عد إلى AUT.</span></li>
+        </ul>
+      </details>
+
+    </section>
+
+    <section id="parametres" class="card" aria-labelledby="h-param">
+      <h2 id="h-param">المعلمات ونطاقات التشغيل المرجعية</h2>
+      <div class="grid cols-2">
+        <div>
+          <ul class="checklist">
+            <li>هواء الخدمات/النفخ: <strong>2.5–3 bar</strong></li>
+            <li>ضغط الدخول أثناء الترشيح: <strong>1.5–2.5 bar</strong></li>
+            <li>ماء نفخ الأغشية: <strong>≤ 12 bar</strong></li>
+            <li>الفراغ أثناء التفريغ: <strong>≈ 0.7 bar abs</strong></li>
+          </ul>
+        </div>
+        <div>
+          <ul class="checklist">
+            <li>ضغط الإغلاق الهيدروليكي: <em>مصادق عليه من الأوتومات (PT‑I‑1101/1102)</em></li>
+            <li>نهاية الترشيح: <em>حسب عتبة PT‑I‑102 و/أو تدفق FT‑I‑101</em></li>
+            <li>مستويات الخزانات: <em>B100, B200, B300, B900</em> حسب إنذارات الموقع</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">يجب ضبط القيم حسب تعليمات TEFSA/الاستغلال في الموقع. هذه الورقة لا تعوّض الإجراءات الرسمية.</p>
+    </section>
+
+    <section id="depannage" class="card" aria-labelledby="h-dep">
+      <h2 id="h-dep">الإنذارات واستكشاف الأخطاء السريع</h2>
+      <div class="grid cols-2">
+        <div>
+          <details class="block" open>
+            <summary>أعطال متكررة</summary>
+            <ul class="checklist">
+              <li><strong>هواء &lt; 6 bar:</strong> تحقق من الضواغط E‑1001/1004/1005، والتسريبات، وصمامات العزل.</li>
+              <li><strong>PT‑I‑102 مرتفع في بداية الدورة:</strong> أقمشة مسدودة → نفّذ <em>غسل الأقمشة</em>.</li>
+              <li><strong>FT‑I‑101 = 0:</strong> صمام تغذية الحمأة مغلق / مضخة P101/P103 غير ممهدة / صمام عدم رجوع عالق.</li>
+              <li><strong>مستوى B100 منخفض (LIC‑I‑105):</strong> أعد تزويد الخزان، وطرد الهواء من خط التغذية.</li>
+              <li><strong>ضغط الأغشية &gt; 12 bar:</strong> أوقف تغذية الماء، وافتح صمام التفريغ، وابحث عن صمام مغلق خطأ.</li>
+              <li><strong>نقل الصفائح متوقف:</strong> عائق على السكك / إشارة DP5 غير مقروءة / الجسر غير متوقف (FI5).</li>
+            </ul>
+          </details>
+        </div>
+        <div>
+          <details class="block">
+            <summary>ممارسات جيدة</summary>
+            <ul class="checklist">
+              <li>اشطف المجمع قبل وبعد النفخ.</li>
+              <li>تجنب فتح المرشح عندما يكون ضغط الأغشية &gt; 1 bar.</li>
+              <li>تحقق من تصريف الأحماض من حوض الكعكات قبل نقل الصفائح.</li>
+              <li>راقب درجات الحرارة (إن وُجِدت مجسات) لحماية الأقمشة والأغشية.</li>
+              <li>قم بتوثيق كل حادث في <em>ملاحظات الوردية</em>.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="lavage" class="card" aria-labelledby="h-wash">
+      <h2 id="h-wash">غسل الأقمشة آلياً — تذكير مختصر</h2>
+      <ol class="checklist" style="list-style:decimal inside">
+        <li>ضع المفتاح على <strong>غسل</strong> + <strong>AUT</strong>؛ شغّل مضخة الغسل في وضع التدوير.</li>
+        <li>أغلق المرشح والصفائح؛ تأكد من أن الجسر في وضعية البداية وأن الرشاش في الأسفل.</li>
+        <li>أطلق الدورة — الضغط الموصى به 60–70 bar.</li>
+        <li>راقب الحركة: تمركز صفيحة → رش → تدوير → الصفيحة التالية.</li>
+        <li>في حالة التوقف: عد إلى MAN لإعادة التمركز، ثم عد إلى AUT واستأنف الدورة.</li>
+      </ol>
+    </section>
+
+    <section id="notes" class="card" aria-labelledby="h-notes">
+      <h2 id="h-notes">ملاحظات الوردية</h2>
+      <textarea class="note" id="notes-area" placeholder="اكتب هنا الملاحظات، الحوادث، التعديلات… (يتم الحفظ تلقائياً)"></textarea>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="btn" id="stamp">📌 إضافة طابع زمني</button>
+        <button class="btn" id="export-json">⬇️ تصدير</button>
+        <label class="btn" for="import-json">⬆️ استيراد <input type="file" id="import-json" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ورقة تذكير سريعة</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>قبل بدء الدورة</h3>
+          <ul class="checklist">
+            <li>معدات الوقاية كاملة • المنطقة آمنة • الصمامات في الوضع الصحيح</li>
+            <li>هواء ≥ 6 bar • حمأة B100 OK • لا إنذارات</li>
+            <li>FI5 جسر الغسل متوقف • FI6 الرشاش في الأسفل • DP5 عربة الصفائح في التوقف</li>
+          </ul>
+        </div>
+        <div>
+          <h3>أثناء الدورة</h3>
+          <ul class="checklist">
+            <li>ضغط الترشيح عند الدخول 1.5–2.5 bar</li>
+            <li>ضغط النفخ 2.5–3 bar (إن استُعمل)</li>
+            <li>ضغط الأغشية ≤ 12 bar</li>
+            <li>الفراغ ≈ 0.7 bar abs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      PT-70950 • TEFSA — وثيقة مساعدة للمشغل. يجب الرجوع دائماً إلى الإجراءات الرسمية ولوحة TEFSA.</div>
+  </main>
+
+  <script>
+    // ---------- تغيير النمط ----------
+    const themeBtn = document.getElementById('toggle-theme');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('pt70950.theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('pt70950.theme', next);
+    });
+
+    // ---------- حفظ خانات الاختيار والملاحظات ----------
+    function persistCheckboxes(){
+      document.querySelectorAll('input[type="checkbox"][data-save]').forEach(cb => {
+        const key = 'pt70950.cb.' + cb.id;
+        const saved = localStorage.getItem(key);
+        if(saved !== null) cb.checked = saved === '1';
+        cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+      });
+    }
+    persistCheckboxes();
+
+    const notes = document.getElementById('notes-area');
+    notes.value = localStorage.getItem('pt70950.notes') || '';
+    notes.addEventListener('input', () => localStorage.setItem('pt70950.notes', notes.value));
+
+    document.getElementById('stamp').addEventListener('click', () => {
+      const t = new Date();
+      const s = t.toLocaleString();
+      notes.value += (notes.value ? '
+' : '') + '[' + s + '] ';
+      notes.dispatchEvent(new Event('input'));
+      notes.focus();
+    });
+
+    // ---------- تصدير / استيراد JSON ----------
+    document.getElementById('export-json').addEventListener('click', () => {
+      const data = {};
+      document.querySelectorAll('input[type="checkbox"][data-save]').forEach(cb => {
+        data[cb.id] = cb.checked;
+      });
+      data['notes'] = notes.value;
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'pt70950_state.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try{
+          const data = JSON.parse(reader.result);
+          Object.keys(data).forEach(id => {
+            if(id === 'notes'){ notes.value = data[id]; notes.dispatchEvent(new Event('input')); return; }
+            const el = document.getElementById(id);
+            if(el && el.type === 'checkbox'){ el.checked = !!data[id]; el.dispatchEvent(new Event('change')); }
+          });
+          alert('تم استيراد البيانات بنجاح.');
+        }catch(err){ alert('الملف غير صالح.'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // ---------- المؤقتات ----------
+    const timers = {};
+    function fmt(ms){
+      const s = Math.floor(ms/1000); const h = Math.floor(s/3600); const m = Math.floor((s%3600)/60); const sec = s%60;
+      return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+    }
+    function tick(name){
+      const t = timers[name]; if(!t) return;
+      if(t.running){
+        const now = Date.now(); t.elapsed = (t.baseElapsed || 0) + (now - t.startedAt);
+        t.display.textContent = fmt(t.elapsed);
+        t.raf = requestAnimationFrame(() => tick(name));
+      }
+    }
+    function bindTimer(name){
+      const display = document.getElementById('t-'+name);
+      const startBtn = document.querySelector('[data-timer-start="'+name+'"]');
+      const stopBtn = document.querySelector('[data-timer-stop="'+name+'"]');
+      const resetBtn = document.querySelector('[data-timer-reset="'+name+'"]');
+      timers[name] = {display, startedAt:0, elapsed:0, baseElapsed:0, running:false, raf:null};
+      startBtn.addEventListener('click', () =>{
+        const t = timers[name]; if(t.running) return;
+        t.startedAt = Date.now(); t.running = true; cancelAnimationFrame(t.raf); tick(name);
+      });
+      stopBtn.addEventListener('click', () =>{
+        const t = timers[name]; if(!t.running) return;
+        t.running = false; t.baseElapsed = t.elapsed; cancelAnimationFrame(t.raf); tick(name);
+      });
+      resetBtn.addEventListener('click', () =>{
+        const t = timers[name]; t.running = false; t.startedAt = 0; t.elapsed = 0; t.baseElapsed = 0; cancelAnimationFrame(t.raf); display.textContent = '00:00:00';
+      });
+    }
+    ['filtration','soufflage','lavagegateau','gonflage'].forEach(bindTimer);
+
+    // ---------- إعادة ضبط الكل ----------
+    document.getElementById('reset-all').addEventListener('click', () => {
+      if(!confirm('هل تريد إعادة ضبط كل الحالات (خانات الاختيار، الملاحظات، المؤقتات)؟')) return;
+      Object.keys(localStorage).forEach(k => { if(k.startsWith('pt70950.')) localStorage.removeItem(k); });
+      document.querySelectorAll('input[type="checkbox"][data-save]').forEach(cb => cb.checked = false);
+      notes.value='';
+      Object.values(timers).forEach(t => { if(t.raf) cancelAnimationFrame(t.raf); });
+      ['filtration','soufflage','lavagegateau','gonflage'].forEach(n => document.getElementById('t-'+n).textContent='00:00:00');
+      alert('تمت إعادة الضبط.');
+    });
+  </script>
+</body>
+</html>
